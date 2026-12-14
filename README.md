@@ -29,7 +29,7 @@ El menú principal permite seleccionar uno de estos grupos:
 5. `todos`
 6. `users`
 
-Solo `posts` tiene un submenú operativo. Para los otros grupos, el programa indica que su implementación queda a cargo de los estudiantes.
+Los seis grupos cuentan con submenús operativos y flujos CRUD completos.
 
 <div style="page-break-after: always;"></div>
 
