@@ -12,3 +12,12 @@ from auxiliares.urls import(
 from auxiliares.menus import(
     grupos
 )
+
+from auxiliares.validaciones import (
+    solicitar_entero,
+    solicitar_id,
+    solicitar_texto,
+    solicitar_email,
+)
+
+from auxiliares.http import respuesta_exitosa, solicitar

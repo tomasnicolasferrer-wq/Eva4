@@ -1,25 +1,20 @@
 """Operaciones HTTP para fotos."""
 
-import requests
-
 from auxiliares.urls import photos_url
-
-
-def _success(response):
-    return 200 <= response.status_code < 300
+from auxiliares.http import respuesta_exitosa, solicitar
 
 
 def get_photos():
-    response = requests.get(photos_url)
-    if _success(response):
+    response = solicitar("GET", photos_url)
+    if response is not None and respuesta_exitosa(response):
         return response.json()
     print("No se pudieron obtener las fotos.")
     return []
 
 
 def get_photo_by_id(photo_id):
-    response = requests.get(f"{photos_url}/{photo_id}")
-    if _success(response):
+    response = solicitar("GET", f"{photos_url}/{photo_id}")
+    if response is not None and respuesta_exitosa(response):
         return response.json()
     print(f"No se pudo obtener la foto {photo_id}.")
     return None
@@ -27,8 +22,8 @@ def get_photo_by_id(photo_id):
 
 def post_photo(album_id, title, url, thumbnail_url):
     payload = {"albumId": album_id, "title": title, "url": url, "thumbnailUrl": thumbnail_url}
-    response = requests.post(photos_url, json=payload)
-    if _success(response):
+    response = solicitar("POST", photos_url, json=payload)
+    if response is not None and respuesta_exitosa(response):
         print("Foto creada con éxito:")
         print(response.json())
     else:
@@ -37,8 +32,8 @@ def post_photo(album_id, title, url, thumbnail_url):
 
 def update_photo(photo_id, album_id, title, url, thumbnail_url):
     payload = {"albumId": album_id, "title": title, "url": url, "thumbnailUrl": thumbnail_url}
-    response = requests.put(f"{photos_url}/{photo_id}", json=payload)
-    if _success(response):
+    response = solicitar("PUT", f"{photos_url}/{photo_id}", json=payload)
+    if response is not None and respuesta_exitosa(response):
         print("Foto actualizada con éxito:")
         print(response.json())
     else:
@@ -46,8 +41,8 @@ def update_photo(photo_id, album_id, title, url, thumbnail_url):
 
 
 def delete_photo(photo_id):
-    response = requests.delete(f"{photos_url}/{photo_id}")
-    if _success(response):
+    response = solicitar("DELETE", f"{photos_url}/{photo_id}")
+    if response is not None and respuesta_exitosa(response):
         print(f"Foto {photo_id} eliminada con éxito.")
     else:
         print("No se pudo eliminar la foto.")

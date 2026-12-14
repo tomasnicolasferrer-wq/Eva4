@@ -1,6 +1,7 @@
 """Interfaz de usuario para tareas."""
 
 from prettytable import PrettyTable, HRuleStyle
+from auxiliares.validaciones import solicitar_id, solicitar_texto
 
 from negocio.negocio_todos import get_todos, get_todo_by_id, post_todo, update_todo, delete_todo
 
@@ -50,13 +51,22 @@ def obtener_todo_por_id():
 
 
 def crear_todo():
-    post_todo(_id("Ingrese ID de usuario [1-10]: ", 1, 10), input("Título: "), _booleano("Completada (true/false): "))
+    post_todo(
+        solicitar_id("Ingrese ID de usuario [1-10]: ", 1, 10),
+        solicitar_texto("Título: "),
+        _booleano("Completada (true/false): "),
+    )
 
 
 def actualizar_todo():
-    todo_id = _id("Ingrese ID de la tarea [1-200]: ", 1, 200)
-    user_id = _id("Ingrese ID de usuario [1-10]: ", 1, 10)
-    update_todo(todo_id, user_id, input("Nuevo título: "), _booleano("Completada (true/false): "))
+    todo_id = solicitar_id("Ingrese ID de la tarea [1-200]: ", 1, 200)
+    user_id = solicitar_id("Ingrese ID de usuario [1-10]: ", 1, 10)
+    update_todo(
+        todo_id,
+        user_id,
+        solicitar_texto("Nuevo título: "),
+        _booleano("Completada (true/false): "),
+    )
 
 
 def eliminar_todo():

@@ -1,6 +1,7 @@
 """Interfaz de usuario para comentarios."""
 
 from prettytable import PrettyTable, HRuleStyle
+from auxiliares.validaciones import solicitar_email, solicitar_id, solicitar_texto
 
 from negocio.negocio_comments import (
     get_comments, get_comment_by_id, post_comment, update_comment, delete_comment,
@@ -43,13 +44,19 @@ def obtener_comment_por_id():
 
 def crear_comment():
     post_id = _id("Ingrese ID del post [1-100]: ", 1, 100)
-    post_comment(post_id, input("Nombre: "), input("Email: "), input("Comentario: "))
+    post_comment(post_id, solicitar_texto("Nombre: "), solicitar_email("Email: "), solicitar_texto("Comentario: "))
 
 
 def actualizar_comment():
     comment_id = _id("Ingrese ID del comentario [1-500]: ", 1, 500)
     post_id = _id("Ingrese ID del post [1-100]: ", 1, 100)
-    update_comment(comment_id, post_id, input("Nuevo nombre: "), input("Nuevo email: "), input("Nuevo comentario: "))
+    update_comment(
+        comment_id,
+        post_id,
+        solicitar_texto("Nuevo nombre: "),
+        solicitar_email("Nuevo email: "),
+        solicitar_texto("Nuevo comentario: "),
+    )
 
 
 def eliminar_comment():

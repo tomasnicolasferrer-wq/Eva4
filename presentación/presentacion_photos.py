@@ -1,6 +1,7 @@
 """Interfaz de usuario para fotos."""
 
 from prettytable import PrettyTable, HRuleStyle
+from auxiliares.validaciones import solicitar_id, solicitar_texto
 
 from negocio.negocio_photos import get_photos, get_photo_by_id, post_photo, update_photo, delete_photo
 
@@ -40,14 +41,25 @@ def obtener_photo_por_id():
 
 
 def crear_photo():
-    album_id = _id("Ingrese ID del álbum [1-100]: ", 1, 100)
-    post_photo(album_id, input("Título: "), input("URL: "), input("URL miniatura: "))
+    album_id = solicitar_id("Ingrese ID del álbum [1-100]: ", 1, 100)
+    post_photo(
+        album_id,
+        solicitar_texto("Título: "),
+        solicitar_texto("URL: "),
+        solicitar_texto("URL miniatura: "),
+    )
 
 
 def actualizar_photo():
-    photo_id = _id("Ingrese ID de la foto [1-5000]: ", 1, 5000)
-    album_id = _id("Ingrese ID del álbum [1-100]: ", 1, 100)
-    update_photo(photo_id, album_id, input("Nuevo título: "), input("Nueva URL: "), input("Nueva URL miniatura: "))
+    photo_id = solicitar_id("Ingrese ID de la foto [1-5000]: ", 1, 5000)
+    album_id = solicitar_id("Ingrese ID del álbum [1-100]: ", 1, 100)
+    update_photo(
+        photo_id,
+        album_id,
+        solicitar_texto("Nuevo título: "),
+        solicitar_texto("Nueva URL: "),
+        solicitar_texto("Nueva URL miniatura: "),
+    )
 
 
 def eliminar_photo():

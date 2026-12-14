@@ -113,6 +113,12 @@ En `users`, los campos `address` y `company` contienen objetos anidados. En `tod
 
 No dupliquen sin cambios las columnas, campos ni mensajes de `posts`: cada recurso tiene una estructura distinta.
 
+## Pruebas
+
+```bash
+python -m unittest -v test_api.py
+```
+
 <div style="page-break-after: always;"></div>
 
 ---

@@ -1,33 +1,28 @@
 """Operaciones HTTP para tareas."""
 
-import requests
-
 from auxiliares.urls import todos_url
-
-
-def _success(response):
-    return 200 <= response.status_code < 300
+from auxiliares.http import respuesta_exitosa, solicitar
 
 
 def get_todos():
-    response = requests.get(todos_url)
-    if _success(response):
+    response = solicitar("GET", todos_url)
+    if response is not None and respuesta_exitosa(response):
         return response.json()
     print("No se pudieron obtener las tareas.")
     return []
 
 
 def get_todo_by_id(todo_id):
-    response = requests.get(f"{todos_url}/{todo_id}")
-    if _success(response):
+    response = solicitar("GET", f"{todos_url}/{todo_id}")
+    if response is not None and respuesta_exitosa(response):
         return response.json()
     print(f"No se pudo obtener la tarea {todo_id}.")
     return None
 
 
 def post_todo(user_id, title, completed):
-    response = requests.post(todos_url, json={"userId": user_id, "title": title, "completed": completed})
-    if _success(response):
+    response = solicitar("POST", todos_url, json={"userId": user_id, "title": title, "completed": completed})
+    if response is not None and respuesta_exitosa(response):
         print("Tarea creada con éxito:")
         print(response.json())
     else:
@@ -36,8 +31,8 @@ def post_todo(user_id, title, completed):
 
 def update_todo(todo_id, user_id, title, completed):
     payload = {"userId": user_id, "title": title, "completed": completed}
-    response = requests.put(f"{todos_url}/{todo_id}", json=payload)
-    if _success(response):
+    response = solicitar("PUT", f"{todos_url}/{todo_id}", json=payload)
+    if response is not None and respuesta_exitosa(response):
         print("Tarea actualizada con éxito:")
         print(response.json())
     else:
@@ -45,8 +40,8 @@ def update_todo(todo_id, user_id, title, completed):
 
 
 def delete_todo(todo_id):
-    response = requests.delete(f"{todos_url}/{todo_id}")
-    if _success(response):
+    response = solicitar("DELETE", f"{todos_url}/{todo_id}")
+    if response is not None and respuesta_exitosa(response):
         print(f"Tarea {todo_id} eliminada con éxito.")
     else:
         print("No se pudo eliminar la tarea.")

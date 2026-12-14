@@ -1,25 +1,20 @@
 """Operaciones HTTP para usuarios."""
 
-import requests
-
 from auxiliares.urls import users_url
-
-
-def _success(response):
-    return 200 <= response.status_code < 300
+from auxiliares.http import respuesta_exitosa, solicitar
 
 
 def get_users():
-    response = requests.get(users_url)
-    if _success(response):
+    response = solicitar("GET", users_url)
+    if response is not None and respuesta_exitosa(response):
         return response.json()
     print("No se pudieron obtener los usuarios.")
     return []
 
 
 def get_user_by_id(user_id):
-    response = requests.get(f"{users_url}/{user_id}")
-    if _success(response):
+    response = solicitar("GET", f"{users_url}/{user_id}")
+    if response is not None and respuesta_exitosa(response):
         return response.json()
     print(f"No se pudo obtener el usuario {user_id}.")
     return None
@@ -35,8 +30,8 @@ def post_user(name, username, email, address, phone, website, company):
         "website": website,
         "company": company,
     }
-    response = requests.post(users_url, json=payload)
-    if _success(response):
+    response = solicitar("POST", users_url, json=payload)
+    if response is not None and respuesta_exitosa(response):
         print("Usuario creado con éxito:")
         print(response.json())
     else:
@@ -53,8 +48,8 @@ def update_user(user_id, name, username, email, address, phone, website, company
         "website": website,
         "company": company,
     }
-    response = requests.put(f"{users_url}/{user_id}", json=payload)
-    if _success(response):
+    response = solicitar("PUT", f"{users_url}/{user_id}", json=payload)
+    if response is not None and respuesta_exitosa(response):
         print("Usuario actualizado con éxito:")
         print(response.json())
     else:
@@ -62,8 +57,8 @@ def update_user(user_id, name, username, email, address, phone, website, company
 
 
 def delete_user(user_id):
-    response = requests.delete(f"{users_url}/{user_id}")
-    if _success(response):
+    response = solicitar("DELETE", f"{users_url}/{user_id}")
+    if response is not None and respuesta_exitosa(response):
         print(f"Usuario {user_id} eliminado con éxito.")
     else:
         print("No se pudo eliminar el usuario.")

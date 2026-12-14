@@ -1,6 +1,7 @@
 """Interfaz de usuario para usuarios."""
 
 from prettytable import PrettyTable, HRuleStyle
+from auxiliares.validaciones import solicitar_email, solicitar_id, solicitar_texto
 
 from negocio.negocio_users import get_users, get_user_by_id, post_user, update_user, delete_user
 
@@ -66,18 +67,18 @@ def obtener_user_por_id():
 
 
 def crear_user():
-    name = input("Nombre completo: ")
-    username = input("Nombre de usuario: ")
-    email = input("Email: ")
+    name = solicitar_texto("Nombre completo: ")
+    username = solicitar_texto("Nombre de usuario: ")
+    email = solicitar_email("Email: ")
     address, company = _address_and_company()
     post_user(name, username, email, address, input("Teléfono: "), input("Sitio web: "), company)
 
 
 def actualizar_user():
-    user_id = _id("Ingrese ID del usuario [1-10]: ")
-    name = input("Nuevo nombre completo: ")
-    username = input("Nuevo nombre de usuario: ")
-    email = input("Nuevo email: ")
+    user_id = solicitar_id("Ingrese ID del usuario [1-10]: ", 1, 10)
+    name = solicitar_texto("Nuevo nombre completo: ")
+    username = solicitar_texto("Nuevo nombre de usuario: ")
+    email = solicitar_email("Nuevo email: ")
     address, company = _address_and_company()
     update_user(user_id, name, username, email, address, input("Nuevo teléfono: "), input("Nuevo sitio web: "), company)
 

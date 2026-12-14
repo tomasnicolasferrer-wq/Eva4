@@ -1,6 +1,7 @@
 """Interfaz de usuario para álbumes."""
 
 from prettytable import PrettyTable, HRuleStyle
+from auxiliares.validaciones import solicitar_id, solicitar_texto
 
 from negocio.negocio_albums import get_albums, get_album_by_id, post_album, update_album, delete_album
 
@@ -40,13 +41,13 @@ def obtener_album_por_id():
 
 
 def crear_album():
-    post_album(_id("Ingrese ID de usuario [1-10]: ", 1, 10), input("Título: "))
+    post_album(solicitar_id("Ingrese ID de usuario [1-10]: ", 1, 10), solicitar_texto("Título: "))
 
 
 def actualizar_album():
-    album_id = _id("Ingrese ID del álbum [1-100]: ", 1, 100)
-    user_id = _id("Ingrese ID de usuario [1-10]: ", 1, 10)
-    update_album(album_id, user_id, input("Nuevo título: "))
+    album_id = solicitar_id("Ingrese ID del álbum [1-100]: ", 1, 100)
+    user_id = solicitar_id("Ingrese ID de usuario [1-10]: ", 1, 10)
+    update_album(album_id, user_id, solicitar_texto("Nuevo título: "))
 
 
 def eliminar_album():
